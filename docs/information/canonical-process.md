@@ -3,7 +3,7 @@
   "schema": "wellmanifest.docs/document/v1",
   "id": "canonical-process",
   "kind": "information",
-  "version": 1,
+  "version": 2,
   "title": "Canonical JSON process for Python streams",
   "status": "proposed",
   "owner": "semcod/streamcanon",
@@ -11,7 +11,7 @@
   "created": "2026-10-19",
   "updated": "2026-10-19",
   "review_after": "2026-11-19",
-  "source_revision": "92d2b642af8aa4d85bd6da37ad89b71187206356",
+  "source_revision": "6ab2a1036d3fb0f4ca50e3c33b6c669ddd49af30",
   "affected_repositories": ["semcod/streamcanon"],
   "evidence": ["repo://semcod/streamcanon/python/streamcanon/process.json", "repo://semcod/streamcanon/tests/test_process.py"]
 }
@@ -50,7 +50,10 @@ and its consumer, separately from command startup.
 
 The Python facade only dispatches the declared URI. Rust owns scalar encoding,
 sorted object traversal and active-container cycle detection. PyO3 provides
-the Python object boundary; serde_json only escapes strings. Numeric formatting
+the Python object boundary; serde_json only escapes strings. Dictionary keys
+use PyBackedStr, retaining the immutable Python string while sorting without
+allocating a separate Rust String for every key. References are released on
+both success and failure; no key or container cache survives an encoding call. Numeric formatting
 uses exact integer values and CPython float repr, avoiding JSON hash drift from
 substituting another floating-point formatter. This is not JCS.
 

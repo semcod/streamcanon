@@ -107,3 +107,32 @@ def test_manifest_matches_installed_binding():
     assert manifest["binding"] == "streamcanon:run"
     assert manifest["effects"] == []
     assert not Path(streamcanon.__file__).resolve().is_relative_to(root / "python")
+
+
+def test_long_unicode_keys_preserve_order_and_escaping():
+    prefixes = ["😀", "\ue000", "ą", "a\u0301", "a", "\0", '"', "\\", "\n"]
+    value = {prefix + "key" * 1024: {"z": index, "a": True}
+             for index, prefix in enumerate(prefixes)}
+    assert streamcanon.encode(value) == reference(value)
+
+
+def test_string_key_subclasses_cannot_run_custom_comparison():
+    class CustomKey(str):
+        def __lt__(self, other):
+            raise AssertionError("custom comparison must not run")
+    with pytest.raises(streamcanon.UnsupportedType):
+        streamcanon.encode({CustomKey("a"): 1, "b": 2})
+
+
+@pytest.mark.parametrize("value", [1, float("nan"), object()])
+def test_key_references_are_released_after_success_and_failure(value):
+    key = "unique-non-interned-" + str(id(value))
+    document = {key: value}
+    before = sys.getrefcount(key)
+    for _ in range(100):
+        if value == 1:
+            streamcanon.encode(document)
+        else:
+            with pytest.raises((ValueError, streamcanon.UnsupportedType)):
+                streamcanon.encode(document)
+    assert sys.getrefcount(key) == before

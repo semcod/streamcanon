@@ -3,6 +3,7 @@
 use pyo3::create_exception;
 use pyo3::exceptions::{PyTypeError, PyValueError};
 use pyo3::prelude::*;
+use pyo3::pybacked::PyBackedStr;
 use pyo3::types::{PyBool, PyBytes, PyDict, PyFloat, PyInt, PyList, PyString, PyTuple};
 use std::collections::HashSet;
 use std::io::Write;
@@ -73,9 +74,9 @@ impl Encoder {
         let mut pairs = Vec::with_capacity(items.len());
         for (key, value) in items.iter() {
             let key = key
-                .downcast_exact::<PyString>()
+                .downcast_into_exact::<PyString>()
                 .map_err(|_| UnsupportedType::new_err("JSON objects require string keys"))?;
-            pairs.push((key.to_str()?.to_owned(), value));
+            pairs.push((PyBackedStr::try_from(key)?, value));
         }
         pairs.sort_unstable_by(|a, b| a.0.cmp(&b.0));
         self.output.push(b'{');

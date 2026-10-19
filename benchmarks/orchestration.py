@@ -51,13 +51,21 @@ def main():
     resolver = DependencyResolver([
         PrioritizedDependency(str(i), "run", "standard", i, lambda: 1) for i in range(256)
     ])
+    # The new cache compiles both ordering and validation. Older consumers only
+    # cached validation; retain a runnable comparison for both source revisions.
+    cache = getattr(resolver, "_compiled_capabilities", None)
+    if cache is None:
+        cache = resolver._validated_capabilities
+        results["graph_cache_contract"] = "validation-only"
+    else:
+        results["graph_cache_contract"] = "ordering-and-validation"
     for mode in ("uncached", "cached"):
         samples = []
         for _ in range(5):
             start = time.perf_counter()
             for _ in range(5000):
                 if mode == "uncached":
-                    resolver._validated_capabilities.clear()
+                    cache.clear()
                 resolver.resolve("run")
             samples.append(time.perf_counter() - start)
         results["graph_" + mode] = {"median_seconds": statistics.median(samples), "seconds": samples}
