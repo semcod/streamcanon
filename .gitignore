@@ -1,0 +1,11 @@
+/.worktrees/
+/.planfile/
+/.subactor/leases/
+/.subactor/sessions/
+/target/
+/dist/
+/.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+
