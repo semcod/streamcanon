@@ -1,0 +1,171 @@
+{
+  "schema": "streamcanon.benchmark/v1",
+  "python": "3.13.12 | packaged by Anaconda, Inc. | (main, Feb 24 2026, 16:13:31) [GCC 14.3.0]",
+  "platform": "Linux-6.17.0-41-generic-x86_64-with-glibc2.42",
+  "processor": "",
+  "load_before": [
+    22.5693359375,
+    24.041015625,
+    25.5517578125
+  ],
+  "load_after": [
+    29.6044921875,
+    26.03076171875,
+    26.12353515625
+  ],
+  "cpu_count": 16,
+  "items": 2000,
+  "repeats": 5,
+  "warmups": 1,
+  "installed_module": "isolated wheel: streamcanon/__init__.py",
+  "uri": "proc://semcod/stream/canonical-json/v1",
+  "native_extension_sha256": "d240e1003b845c63f24bc2383859e6cc7cc8f97c06c83576511ae89f5c83788b",
+  "source_sha256": {
+    "src/lib.rs": "97e5ebae4700a4c478bfc47fca49c3d74eedc9f4f9883240c8ebaa04f21b4a74",
+    "Cargo.lock": "808683639f7c25ef8cda33a56402c45fac7d3ec5eeb948565a7710462a70e20a",
+    "benchmarks/compare.py": "f83a0fb6c19e41ff8f49416a7ed86843e3f4afbdb67dac4f791c824a9457fe69"
+  },
+  "consumer_sha256": {
+    "wellmanifest_reuse/__init__.py": "339bc991d67c9b2763f49c24d83573dd433c6795b5302f4191ffc6f1f9cf045c",
+    "wellmanifest_reuse/core.py": "910720dba595a6115c1bb10d49c81f2481af709cb238cc5052fd198f8259238e",
+    "wellmanifest_reuse/decisions.py": "4889c55bcb400a6a99241ec43179aeca8494ef668a8874e10705d28b2a3fe160",
+    "wellmanifest_reuse/dependencies.py": "89497a16c08ca519a5ee2dc582515da40e79c7e3a83da141450cf5cd798d7ac6",
+    "wellmanifest_reuse/encoding.py": "7082ddf8adafdb3783f5e90b64337995eedb59ded32dc075d13542210526f2da",
+    "wellmanifest_reuse/streaming.py": "6c382f309ccbab634246a59b0f0d657ef64c9ac8c91ebffea14742a43919e3fd"
+  },
+  "records": {
+    "encode_python": {
+      "seconds": [
+        0.34498966397950426,
+        0.34516315697692335,
+        0.3626615430111997,
+        0.3463132450124249,
+        0.36150952195748687
+      ],
+      "median_seconds": 0.3463132450124249
+    },
+    "encode_native": {
+      "seconds": [
+        0.04978998901788145,
+        0.04879071901086718,
+        0.054036805988289416,
+        0.056644533993676305,
+        0.054662698006723076
+      ],
+      "median_seconds": 0.054036805988289416
+    },
+    "pipeline_3_python": {
+      "seconds": [
+        0.1811310650082305,
+        0.17295094899600372,
+        0.18674552597803995,
+        0.18433616199763492,
+        0.20162383298156783
+      ],
+      "median_seconds": 0.18433616199763492
+    },
+    "pipeline_3_auto": {
+      "seconds": [
+        0.05187482602195814,
+        0.05602313397685066,
+        0.050964474969077855,
+        0.05429914395790547,
+        0.05402501701610163
+      ],
+      "median_seconds": 0.05402501701610163
+    },
+    "pipeline_3_speedup": 3.412051900746192,
+    "pipeline_10_python": {
+      "seconds": [
+        0.6895793529693037,
+        0.9190053420024924,
+        0.7097535479697399,
+        0.7222948769922368,
+        0.7163422220037319
+      ],
+      "median_seconds": 0.7163422220037319
+    },
+    "pipeline_10_auto": {
+      "seconds": [
+        0.18487854400882497,
+        0.1832092659897171,
+        0.2007926679798402,
+        0.18262883502757177,
+        0.18265723396325484
+      ],
+      "median_seconds": 0.1832092659897171
+    },
+    "pipeline_10_speedup": 3.909967206811132,
+    "pipeline_50_python": {
+      "seconds": [
+        9.66886611096561,
+        9.432961816957686,
+        9.32728795899311,
+        11.596840471960604,
+        11.368693244003225
+      ],
+      "median_seconds": 9.66886611096561
+    },
+    "pipeline_50_auto": {
+      "seconds": [
+        2.2582844420103356,
+        2.0152877959772013,
+        2.339502735005226,
+        1.9914975840365514,
+        1.9981820289976895
+      ],
+      "median_seconds": 2.0152877959772013
+    },
+    "pipeline_50_speedup": 4.7977594715087495,
+    "encode_speedup": 6.408840024472878
+  },
+  "all_receipts_equal": true,
+  "limits": [
+    "one Linux host, CPython 3.13",
+    "synthetic identity stages",
+    "encoding-first workloads",
+    "no network or production throughput claim"
+  ],
+  "orchestration": {
+    "excluded_diagnostic_fields": [
+      "latency_ms",
+      "matched_layer"
+    ],
+    "semantic_parity": true,
+    "cli": {
+      "median_ms": 180.88107998482883,
+      "samples": 9
+    },
+    "local_recreate": {
+      "median_ms": 0.0780455011408776,
+      "samples": 900
+    },
+    "local_reuse": {
+      "median_ms": 0.013797980500385165,
+      "samples": 900
+    },
+    "graph_uncached": {
+      "median_seconds": 0.28660710499389097,
+      "seconds": [
+        0.28660710499389097,
+        0.3000959870405495,
+        0.2863565409788862,
+        0.27519683697028086,
+        0.2929058450390585
+      ]
+    },
+    "graph_cached": {
+      "median_seconds": 0.012059561035130173,
+      "seconds": [
+        0.012550852028653026,
+        0.01135880604851991,
+        0.012092360004317015,
+        0.012059561035130173,
+        0.012022876006085426
+      ]
+    },
+    "graph_speedup": 23.765964960000492
+  },
+  "wheel_sha256": "9790dce9364020a2724de0abdd553f22849eb3d9483c9f72a1cd56f33d393ffe",
+  "orchestration_source_sha256": "9cbf92ddc00b93d858b17852c6846b42860171c522221e27c8a9340bee1f9361"
+}

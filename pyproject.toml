@@ -1,0 +1,18 @@
+[build-system]
+requires = ["maturin>=1.5,<2"]
+build-backend = "maturin"
+
+[project]
+name = "semcod-streamcanon"
+version = "0.1.0"
+description = "Rust canonical JSON process with exact Python evidence encoding"
+readme = "README.md"
+requires-python = ">=3.10"
+license = {text = "MIT"}
+
+[tool.maturin]
+module-name = "streamcanon._native"
+python-source = "python"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

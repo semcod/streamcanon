@@ -1,0 +1,20 @@
+{
+  "schema": "semcod.streamcanon.process/v1",
+  "uri": "proc://semcod/stream/canonical-json/v1",
+  "profile": "python-rust-extension/v1",
+  "distribution": "semcod-streamcanon",
+  "version": "0.1.0",
+  "binding": "streamcanon:run",
+  "input": "Exact Python JSON builtins plus tuples; string object keys; finite floats",
+  "output": "Canonical UTF-8 bytes, sorted keys, compact separators, CPython numeric repr",
+  "limits": {"native_nesting": 256},
+  "effects": [],
+  "registry_enrolled": false,
+  "production_binding_verified": false,
+  "uriprocess_standard_profile_verified": false,
+  "compatibility_source": {
+    "repository": "wellmanifest/reuse",
+    "revision": "38e11890488adf560884a662e36c71d7cc4d73d1",
+    "path": "wellmanifest_reuse/core.py"
+  }
+}

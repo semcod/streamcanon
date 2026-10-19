@@ -1,0 +1,111 @@
+{
+  "schema": "performance.plan/v1",
+  "subject": {
+    "repository": "semcod/streamcanon",
+    "revision": "92d2b642af8aa4d85bd6da37ad89b71187206356",
+    "component": "canonical JSON process for Python stream evidence"
+  },
+  "profiles": [
+    "repository",
+    "developer-workstation"
+  ],
+  "workload": {
+    "id": "streamcanon-2000-v1",
+    "description": "2000 identity-stage records; 3, 10 and 50 stages; fixed Unicode payload with 20 integers.",
+    "method": "Compare installed native extension with unchanged portable encoder; verify complete receipt equality. Same interpreter and process; background host load is recorded.",
+    "warmup": "One complete warmup per workload and backend; five timed samples.",
+    "samples": 5,
+    "evidence": {
+      "uri": "repo://semcod/streamcanon/benchmarks/compare.py",
+      "sha256": "f83a0fb6c19e41ff8f49416a7ed86843e3f4afbdb67dac4f791c824a9457fe69"
+    }
+  },
+  "baseline": {
+    "workloadId": "streamcanon-2000-v1",
+    "metrics": [
+      {
+        "name": "pipeline10_seconds",
+        "unit": "s",
+        "value": 0.7163422220037319
+      }
+    ],
+    "evidence": {
+      "uri": "repo://semcod/streamcanon/benchmarks/results.json",
+      "sha256": "711192fb5235faa412011211390fa806ca9b92b75a4b58c8a6a785e50620e7b4"
+    }
+  },
+  "candidate": {
+    "workloadId": "streamcanon-2000-v1",
+    "metrics": [
+      {
+        "name": "pipeline10_seconds",
+        "unit": "s",
+        "value": 0.1832092659897171
+      }
+    ],
+    "evidence": {
+      "uri": "repo://semcod/streamcanon/benchmarks/results.json",
+      "sha256": "711192fb5235faa412011211390fa806ca9b92b75a4b58c8a6a785e50620e7b4"
+    }
+  },
+  "budgets": [
+    {
+      "metric": "pipeline10_seconds",
+      "unit": "s",
+      "comparison": "at_most",
+      "threshold": 0.5730737776029855
+    }
+  ],
+  "controls": [
+    {
+      "kind": "process_resource",
+      "target": "native encoder recursion",
+      "limit": 256,
+      "unit": "count",
+      "mechanism": "Reject deeper native inputs with UnsupportedType; consumer retains portable semantics.",
+      "verification": "Native depth limit and consumer deep-value parity tests",
+      "exception": "No fixed byte budget; payload admission remains with caller."
+    }
+  ],
+  "invariants": [
+    {
+      "id": "byte-and-receipt-parity",
+      "kind": "compatibility",
+      "verification": "Differential corpus and complete native/portable receipt equality.",
+      "required": true
+    },
+    {
+      "id": "no-effects",
+      "kind": "authority",
+      "verification": "Exact URI dispatch, no network/filesystem/shell effects in encoder.",
+      "required": true
+    }
+  ],
+  "strategy": {
+    "outcome": "selective_native",
+    "rationale": "Profiling identified Python JSON key traversal as dominant; hashlib already uses native code. Keep Python scheduling and replace only pure encoding.",
+    "changedPaths": [
+      "src/lib.rs",
+      "python/streamcanon",
+      "Cargo.toml",
+      "pyproject.toml"
+    ],
+    "compatibility": "Preserve receipt v2 bytes. Optional wheel with Python rollback."
+  },
+  "rollout": {
+    "mechanism": "Install pinned wheel in isolated consumer and compare digests and runtime.",
+    "scope": "Local synthetic stream qualification only.",
+    "observationSeconds": 300,
+    "abortThreshold": "Any byte mismatch or less than 20 percent pipeline improvement."
+  },
+  "rollback": {
+    "mechanism": "Set WELLMANIFEST_REUSE_ENCODER=python before startup or remove optional wheel.",
+    "scope": "Consumer process only.",
+    "observationSeconds": 60,
+    "abortThreshold": "Any changed receipt or missing portable provider."
+  },
+  "authority": {
+    "requestOnly": true,
+    "executionGrantEmbedded": false
+  }
+}
